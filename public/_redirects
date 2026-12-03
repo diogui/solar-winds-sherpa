@@ -2,3 +2,6 @@
 # Do NOT splat /expeditions/* — Burgos (and future campaign pages) must stay reachable.
 /join / 302
 /expeditions / 302
+# Burgos page gained the Iceland chapter and moved (permanent).
+/expeditions/2026-burgos /expeditions/2026-spain-iceland 301
+/expeditions/2026-burgos/ /expeditions/2026-spain-iceland/ 301

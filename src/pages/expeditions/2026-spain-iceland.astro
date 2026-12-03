@@ -69,6 +69,18 @@ import zacBailey from '../../assets/images/team/zac-bailey.jpg';
 import ignacioAmigo from '../../assets/images/team/ignacio-amigo.jpg';
 import miloslavDruckmuller from '../../assets/images/team/miloslav-druckmuller.jpg';
 import zuzanaDruckmullerova from '../../assets/images/team/zuzana-druckmullerova.jpg';
+import icelandSunsetFjord from '../../assets/images/expedition/iceland/iceland-sunset-fjord.jpg';
+import icelandSetupEvening from '../../assets/images/expedition/iceland/iceland-setup-evening.jpg';
+import icelandCalibrateGreen from '../../assets/images/expedition/iceland/iceland-calibrate-green.jpg';
+import icelandObserveYellow from '../../assets/images/expedition/iceland/iceland-observe-yellow.jpg';
+import icelandTeamBrno from '../../assets/images/expedition/iceland/iceland-team-brno.jpg';
+import icelandTeamSherpas from '../../assets/images/expedition/iceland/iceland-team-sherpas.jpg';
+import janaHoderova from '../../assets/images/team/jana-hoderova.jpg';
+import pavelMikulacek from '../../assets/images/team/pavel-mikulacek.jpg';
+import pavelStarha from '../../assets/images/team/pavel-starha.jpg';
+import anetaZatocilova from '../../assets/images/team/aneta-zatocilova.jpg';
+import amalieStarhova from '../../assets/images/team/amalie-starhova.jpg';
+import natalieStarhova from '../../assets/images/team/natalie-starhova.jpg';
 import '../../styles/home.css';
 import '../../styles/expedition.css';
 import { burgosFilm } from '../../data/media';
@@ -511,6 +523,122 @@ const trigazaTeam = [
 	},
 ] as const;
 
+/*
+  Iceland chapter (proposal accepted by Shadia).
+  Source: Jana Hoderová's diary series (VUT Brno) on VědaVýzkum.cz, in Czech — participants,
+  sites and the eclipse-day weather come from there. Diary summaries are our own free
+  translation/summary, not a translation of the full text.
+  PENDING before publish — confirm with Danilo:
+  - Photo author + permission for each image (captions currently say "Photo to be confirmed").
+  - Which photo belongs to which site.
+  - Intro, moment and diary copy below is proposed editorial.
+*/
+const icelandPhotoCredit = 'Photo to be confirmed';
+
+const icelandSites = ['Flateyri', 'Stykkishólmur'] as const;
+
+/*
+  Sites per photo: matched against the captioned photos in Jana Hoderová's diary
+  (Stykkishólmur deck credited to Pavel Štarha; yellow house = Helen & Siggi's home in Flateyri).
+  Confidence: high for Set up + Test, medium for the rest — confirm with Danilo together with authors.
+*/
+const icelandLead = {
+	image: icelandSunsetFjord,
+	alt: 'Silhouette of a team member photographing the sunset over the fjord at Flateyri',
+	caption: `Flateyri · ${icelandPhotoCredit}`,
+	position: '50% 55%',
+} as const;
+
+const icelandMoments = [
+	{
+		label: 'Set up',
+		site: 'Stykkishólmur',
+		note: 'Instruments on the deck, the evening before',
+		image: icelandSetupEvening,
+		alt: 'Camera arrays and laptops set up on a wooden deck beside a house in a small Icelandic town at sunset',
+		position: '50% 60%',
+	},
+	{
+		label: 'Align',
+		site: 'Stykkishólmur',
+		note: 'Final checks on the camera arrays',
+		image: icelandCalibrateGreen,
+		alt: 'Two team members in purple shirts adjusting multi-camera arrays on tripods against a green hillside',
+		position: '50% 45%',
+	},
+	{
+		label: 'Test',
+		site: 'Flateyri',
+		note: 'Testing the cameras while the Sun was out',
+		image: icelandObserveYellow,
+		alt: 'A researcher looking through a camera array while a colleague stands by laptops in front of a yellow house',
+		position: '50% 40%',
+	},
+] as const;
+
+const icelandTeamShots = [
+	{
+		image: icelandTeamSherpas,
+		alt: 'Solar Wind Sherpas team in purple shirts in front of a mountain and a wooden house in Flateyri',
+		caption: `Flateyri · ${icelandPhotoCredit}`,
+		position: '50% 45%',
+	},
+	{
+		image: icelandTeamBrno,
+		alt: 'Team members in Brno University of Technology sweatshirts taking a selfie by the fjord at Flateyri at sunset',
+		caption: `Flateyri · ${icelandPhotoCredit}`,
+		position: '50% 40%',
+	},
+] as const;
+
+/* Brno University of Technology (VUT) team in Iceland. Names confirmed by Danilo (1 Dec 2026); sites from Jana Hoderová's diary. */
+/*
+  Portraits cropped from the Iceland group photos; faces identified by Danilo (1 Dec 2026).
+  Jindřich Nový: no portrait yet. Danilo first marked face 9 as Jindřich, then said 7, 8 and 9 are
+  Icelandic collaborators, not team — photo held back until he clarifies (crop kept as team/jindrich-novy.jpg).
+*/
+type IcelandMember = { name: string; site: string; photo?: ImageMetadata };
+const icelandTeam: IcelandMember[] = [
+	{ name: 'Jana Hoderová', site: 'Flateyri', photo: janaHoderova },
+	{ name: 'Pavel Mikuláček', site: 'Flateyri', photo: pavelMikulacek },
+	{ name: 'Jindřich Nový', site: 'Flateyri · mobile site on eclipse day' },
+	{ name: 'Pavel Štarha', site: 'Stykkishólmur', photo: pavelStarha },
+	{ name: 'Aneta Zatočilová', site: 'Stykkishólmur', photo: anetaZatocilova },
+	{ name: 'Amálie Štarhová', site: 'Stykkishólmur', photo: amalieStarhova },
+	{ name: 'Natálie Štarhová', site: 'Stykkishólmur', photo: natalieStarhova },
+];
+
+const icelandDiary = [
+	{
+		date: '12 August 2026',
+		title: 'A garden on an Icelandic fjord becomes an observatory',
+		summary:
+			'Seven mathematicians and students from Brno University of Technology fly to Iceland with fourteen cases of equipment, and land with thirteen. After a six-hour drive north through wind and rain they reach Flateyri, where Helen and Siggi open their home and turn their garden into an observatory. The missing case turns up days later at the tiny Ísafjörður airport.',
+		href: 'https://vedavyzkum.cz/veda/veda/zahrada-na-islandskem-fjordu-se-promenila-v-observator-expedice-vut-se-pripravuje-na-zatmeni-slunce',
+	},
+	{
+		date: '12 August 2026',
+		title: 'Will we be ready in time?',
+		summary:
+			'The team splits: four members leave for Stykkishólmur to improve the odds of a clear sky. In Flateyri, a stubborn screw, a new autofocus system and the race to track the Sun fill the days, between a public talk for the village and a first taste of fermented shark. Twenty-four hours before totality, a full rehearsal runs perfectly under a clear sky.',
+		href: 'https://vedavyzkum.cz/veda/veda/expedice-za-zatmenim-slunce-2026-stihneme-se-pripravit',
+	},
+	{
+		date: '13 August 2026',
+		title: 'One team’s success is everyone’s success',
+		summary:
+			'On eclipse day, clouds cover all three Icelandic sites. In Flateyri the sky goes dark for 1 minute 44 seconds, but the corona stays hidden. Then the news arrives from Spain: clear skies, and data. Splitting people and instruments across several sites is exactly why the expedition still succeeded.',
+		href: 'https://vedavyzkum.cz/veda/veda/expedice-za-zatmenim-slunce-2026-uspech-jednoho-je-uspechem-vsech',
+	},
+] as const;
+
+const icelandDiarySource = {
+	author: 'Jana Hoderová',
+	publisher: 'VědaVýzkum.cz',
+	publisherUrl: 'https://vedavyzkum.cz/',
+} as const;
+
+
 const druckArchive = 'http://www.zam.fme.vutbr.cz/~druck/Eclipse/Ecl2026s/0-info.htm';
 
 const processedImages = [
@@ -569,7 +697,7 @@ const podcast = {
 
 <BaseLayout
 	title="Latest Expedition"
-	description="Burgos, Spain, 2026. Solar Wind Sherpas observed the total solar eclipse from Padilla de Abajo and Pico Trigaza."
+	description="Burgos, Spain and Iceland, 2026. Solar Wind Sherpas observed the total solar eclipse from Padilla de Abajo, Pico Trigaza and western Iceland."
 >
 	<article class="page exp">
 		<section class="exp-screen" id="burgos-2026" aria-labelledby="exp-heading" data-header-hero>
@@ -586,15 +714,18 @@ const podcast = {
 			</div>
 			<div class="exp-screen-copy">
 				<p class="label page-kicker">Latest expedition · 2026</p>
-				<h1 id="exp-heading">Burgos, Spain</h1>
-				<p class="exp-facts">12 August 2026 · Padilla de Abajo · Pico Trigaza</p>
-				<p class="exp-screen-lead">Two observing sites. One total solar eclipse.</p>
+				<h1 id="exp-heading">Spain &amp; Iceland</h1>
+				<p class="exp-facts">12 August 2026 · Padilla de Abajo &amp; Pico Trigaza, Burgos · Iceland</p>
+				<p class="exp-screen-lead">Two Countries. Three Locations. One Total Solar Eclipse.</p>
 			</div>
 		</section>
 
 		<section class="exp-block exp-sites" id="mission" aria-labelledby="mission-heading" data-burgos-filter>
 			<div class="exp-sites-intro">
-				<h2 id="mission-heading">Two sites, one eclipse.</h2>
+				<div>
+					<p class="exp-country">Spain <span class="exp-country-region">· Burgos</span></p>
+					<h2 id="mission-heading">Padilla de Abajo &amp;<br /> Pico Trigaza</h2>
+				</div>
 				<div class="exp-sites-copy">
 					<!-- Proposed editorial — validate scientific wording with Danilo before publish. -->
 					<p>
@@ -708,15 +839,9 @@ const podcast = {
 			</div>
 		</section>
 
-		<section class="exp-block exp-field" id="in-the-field" aria-labelledby="field-heading">
-			<div class="page-narrow">
-				<p class="label">In the Field</p>
-				<h2 id="field-heading">Preparation and observation.</h2>
-				<p>
-					From assembling the instruments to the minutes on site — Padilla de Abajo and Pico Trigaza,
-					side by side.
-				</p>
-			</div>
+		<!-- Continuation of the Spain chapter (no chapter heading on purpose). -->
+		<section class="exp-block exp-field exp-field--continued" id="in-the-field" aria-label="Spain: in the field">
+			<p class="label exp-field-label">In the field</p>
 			<div class="exp-field-grid" data-lightbox-gallery aria-label="Preparation and observation photographs">
 				{
 					fieldBeats.map((beat) => (
@@ -749,6 +874,130 @@ const podcast = {
 			</div>
 		</section>
 
+		<section class="exp-block exp-iceland" id="iceland" aria-labelledby="iceland-heading">
+			<div class="exp-sites-intro">
+				<div>
+					<p class="exp-country">Iceland</p>
+					<h2 id="iceland-heading">{icelandSites[0]} &amp;<br /> {icelandSites[1]}</h2>
+				</div>
+				<div class="exp-sites-copy">
+					<!-- Proposed editorial (based on Jana Hoderová's diary) — confirm wording with Danilo. -->
+					<p>
+						While the Burgos teams waited on the Spanish horizon, seven members of the Brno University of
+						Technology team set up in western Iceland: in a family garden in {icelandSites[0]},
+						in {icelandSites[1]}, and at a mobile site further south.
+					</p>
+					<p>
+						On eclipse day, clouds covered all three. In {icelandSites[0]} the sky went dark for 1 minute
+						44 seconds, but the corona stayed hidden. In Spain, the teams got their data. That is why the
+						Sherpas never observe from just one place.
+					</p>
+				</div>
+			</div>
+
+			<div class="exp-iceland-media" data-lightbox-gallery aria-label="Iceland expedition photographs">
+				<figure class="exp-iceland-lead" style={`--shot-pos: ${icelandLead.position}`}>
+					<button
+						type="button"
+						class="exp-iceland-open"
+						data-lightbox-trigger
+						aria-label={`View larger: ${icelandLead.caption}`}
+					>
+						<Image
+							src={icelandLead.image}
+							alt={icelandLead.alt}
+							widths={[800, 1400, 1920]}
+							sizes="(max-width: 900px) 95vw, 1280px"
+							loading="lazy"
+							class="exp-iceland-photo"
+						/>
+					</button>
+					<span class="visually-hidden" data-lightbox-caption-text>{icelandLead.caption}</span>
+				</figure>
+
+				<div class="exp-iceland-moments">
+					{
+						icelandMoments.map((moment) => (
+							<figure class="exp-field-shot" style={`--shot-pos: ${moment.position}`}>
+								<button
+									type="button"
+									class="exp-field-shot-open"
+									data-lightbox-trigger
+									aria-label={`View larger: ${moment.label}. ${moment.note}`}
+								>
+									<Image
+										src={moment.image}
+										alt={moment.alt}
+										widths={[480, 800, 1200]}
+										sizes="(max-width: 900px) 92vw, 30vw"
+										loading="lazy"
+										class="exp-field-photo"
+									/>
+								</button>
+								<figcaption>
+									<strong>{moment.label}</strong>
+									<span>{moment.site} · {moment.note}</span>
+								</figcaption>
+								<span class="visually-hidden" data-lightbox-caption-text>
+									{moment.label}. {moment.site} · {moment.note} · {icelandPhotoCredit}
+								</span>
+							</figure>
+						))
+					}
+				</div>
+
+				<div class="exp-sites-pair exp-iceland-pair">
+					{
+						icelandTeamShots.map((shot) => (
+							<figure class="exp-sites-shot" style={`--shot-pos: ${shot.position}`}>
+								<button
+									type="button"
+									class="exp-sites-shot-open"
+									data-lightbox-trigger
+									aria-label={`View larger: ${shot.caption}`}
+								>
+									<Image
+										src={shot.image}
+										alt={shot.alt}
+										widths={[640, 960, 1400]}
+										sizes="(max-width: 900px) 92vw, 46vw"
+										loading="lazy"
+										class="exp-sites-photo"
+									/>
+								</button>
+								<span class="visually-hidden" data-lightbox-caption-text>{shot.caption}</span>
+							</figure>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="exp-iceland-diary">
+				<p class="exp-field-label exp-iceland-diary-label">From the expedition diary</p>
+				<ol class="exp-iceland-diary-list">
+					{
+						icelandDiary.map((entry) => (
+							<li class="exp-iceland-diary-entry">
+								<p class="label">{entry.date}</p>
+								<h3>{entry.title}</h3>
+								<p>{entry.summary}</p>
+								<a class="exp-team-link" href={entry.href} rel="noopener noreferrer" target="_blank" hreflang="cs">
+									Original in Czech <span class="cta-arrow" aria-hidden="true">→</span>
+								</a>
+							</li>
+						))
+					}
+				</ol>
+				<p class="exp-iceland-diary-note">
+					Summaries freely translated from the Czech originals by {icelandDiarySource.author}, published on{' '}
+					<a href={icelandDiarySource.publisherUrl} rel="noopener noreferrer" target="_blank">
+						{icelandDiarySource.publisher}
+					</a>
+					.
+				</p>
+			</div>
+		</section>
+
 		<section
 			class="exp-block exp-team"
 			id="team"
@@ -756,10 +1005,10 @@ const podcast = {
 			data-lightbox-gallery
 			aria-label="Expedition team photographs"
 		>
-			<div class="page-narrow">
+			<div class="page-narrow exp-head-left">
 				<p class="label">The Expedition Team</p>
 				<h2 id="team-heading">Who was in the field.</h2>
-				<p>The people who took part in the Burgos expedition, listed by observing site.</p>
+				<p>The people who took part in the 2026 expedition, listed by observing site: Padilla de Abajo, Pico Trigaza and Iceland.</p>
 			</div>
 
 			<div class="exp-team-group">
@@ -848,10 +1097,49 @@ const podcast = {
 					}
 				</ul>
 			</div>
+			<div class="exp-team-group">
+				<p class="label">Iceland</p>
+				<ul class="exp-team-grid">
+					{
+						icelandTeam.map((member) => (
+							<li class="exp-team-card">
+								{member.photo ? (
+									<figure class="exp-well exp-well--portrait exp-team-shot">
+										<button
+											type="button"
+											class="exp-team-shot-open"
+											data-lightbox-trigger
+											aria-label={`View larger: ${member.name}`}
+										>
+											<Image
+												src={member.photo}
+												alt={member.name}
+												widths={[320, 480]}
+												sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, 22vw"
+												loading="lazy"
+												class="exp-team-photo"
+											/>
+										</button>
+										<span class="visually-hidden" data-lightbox-caption-text>
+											{member.name}
+										</span>
+									</figure>
+								) : (
+									<div class="exp-well exp-well--portrait exp-well--empty">
+										<p class="exp-well-label">Portrait</p>
+									</div>
+								)}
+								<h3>{member.name}</h3>
+								<p class="exp-team-note">{member.site}</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
 		</section>
 
 		<section class="exp-processed" id="processed-images" aria-labelledby="processed-heading">
-			<div class="page-narrow exp-processed-intro">
+			<div class="page-narrow exp-head-left exp-processed-intro">
 				<p class="label">Processed Eclipse Images</p>
 				<h2 id="processed-heading">A closer look at the solar corona.</h2>
 				<p>

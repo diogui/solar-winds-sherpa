@@ -11,10 +11,14 @@ export default defineConfig({
 	image: {
 		responsiveStyles: true,
 	},
-	redirects: homeOnlyPreview
-		? {
-				'/join': '/',
-				'/expeditions': '/',
-			}
-		: {},
+	redirects: {
+		// Campaign page moved when the Iceland chapter was added (keep old links working).
+		'/expeditions/2026-burgos': '/expeditions/2026-spain-iceland',
+		...(homeOnlyPreview
+			? {
+					'/join': '/',
+					'/expeditions': '/',
+				}
+			: {}),
+	},
 });

@@ -1845,3 +1845,261 @@ html.has-lightbox-open body {
 		grid-template-columns: 1fr;
 	}
 }
+
+/* ── Iceland chapter (Burgos 2026 page) ───────────────────────── */
+
+.exp-block.exp-iceland {
+	padding: var(--section-y) 0;
+	border-top: 1px solid var(--line-quiet);
+}
+
+.exp-iceland .exp-sites-intro .label {
+	margin: 0 0 0.6rem;
+}
+
+.exp-iceland-media {
+	width: var(--media-wide);
+	margin: 2.75rem auto 0;
+}
+
+.exp-iceland-lead {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--bg-2);
+	aspect-ratio: 21 / 9;
+}
+
+.exp-iceland-open {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: zoom-in;
+}
+
+.exp-iceland-open:focus-visible {
+	outline: 1px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.exp-iceland-photo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: var(--shot-pos, 50% 50%);
+	transition: transform 0.55s var(--ease);
+}
+
+.exp-iceland-lead:hover .exp-iceland-photo,
+.exp-iceland-lead:focus-within .exp-iceland-photo {
+	transform: scale(1.03);
+}
+
+.exp-iceland-moments {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.85rem 0.75rem;
+	margin-top: 0.75rem;
+}
+
+.exp-iceland-pair {
+	width: 100%;
+	margin-top: 1.5rem;
+}
+
+.exp-iceland-foot {
+	width: var(--content);
+	margin: 2.75rem auto 0;
+}
+
+.exp-iceland-links ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 2rem;
+}
+
+.exp-iceland-links li + li {
+	margin-top: 0;
+}
+
+.exp-iceland-team {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+.exp-iceland-team .label,
+.exp-iceland-links .label {
+	margin: 0 0 0.75rem;
+}
+
+.exp-iceland-team ul,
+.exp-iceland-links ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.exp-iceland-team li {
+	color: rgb(245 245 243 / 0.92);
+	line-height: 1.7;
+}
+
+.exp-iceland-links li + li {
+	margin-top: 0.6rem;
+}
+
+.exp-iceland-pending {
+	margin: 0;
+	color: var(--text-mute);
+	font-size: 0.92rem;
+	font-style: italic;
+}
+
+@media (max-width: 900px) {
+	.exp-iceland-lead {
+		aspect-ratio: 16 / 10;
+	}
+
+	.exp-iceland-moments {
+		grid-template-columns: 1fr;
+	}
+
+}
+
+@media (max-width: 640px) {
+	.exp-iceland-team {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Country chapter marker (Spain / Iceland) */
+.exp-country {
+	margin: 0 0 0.5rem;
+	color: var(--accent);
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.exp-country-region {
+	color: rgb(var(--accent-rgb) / 0.75);
+	font-size: 0.72em;
+	letter-spacing: 0.06em;
+}
+
+/* In the Field as a continuation of the Spain chapter */
+.exp-block.exp-field--continued {
+	padding-top: 1rem;
+}
+
+.exp-field-label {
+	display: block;
+	width: min(1320px, calc(100% - 3rem));
+	margin: 0 auto;
+	font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+	letter-spacing: 0.08em;
+}
+
+.exp-field--continued .exp-field-grid {
+	margin-top: 1rem;
+}
+
+/* Stacked section headers that start on the same left edge as SPAIN / ICELAND */
+.page-narrow.exp-head-left {
+	width: var(--content);
+}
+
+/* Iceland: expedition diary summaries */
+.exp-iceland-diary {
+	width: var(--content);
+	margin: 3.5rem auto 0;
+}
+
+.exp-iceland-diary-label {
+	width: auto;
+	margin: 0 0 1.25rem;
+	color: var(--accent);
+	font-family: var(--font-display);
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.exp-iceland-diary-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.15rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.exp-iceland-diary-entry {
+	display: flex;
+	flex-direction: column;
+	padding: 1.25rem 1.2rem 1.35rem;
+	background: var(--bg-2);
+	border: 1px solid rgb(245 245 243 / 0.07);
+	border-radius: 6px;
+}
+
+.exp-iceland-diary-entry h3 {
+	margin: 0.55rem 0 0.75rem;
+	font-size: 1.2rem;
+	line-height: 1.25;
+}
+
+.exp-iceland-diary-entry > p:not(.label) {
+	flex: 1;
+	margin: 0 0 1rem;
+	color: var(--text-dim);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.exp-iceland-diary-note {
+	margin: 1rem 0 1.25rem;
+	color: var(--text-mute);
+	font-size: 0.88rem;
+	font-style: italic;
+}
+
+.exp-iceland-diary-note a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+/* Iceland: participant names (no portraits) */
+.exp-iceland-names {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.15rem 1.15rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.exp-iceland-names h3 {
+	margin: 0;
+	font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+	.exp-iceland-diary-list {
+		grid-template-columns: 1fr;
+	}
+
+	.exp-iceland-names {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
