@@ -78,6 +78,7 @@ import icelandTeamSherpas from '../../assets/images/expedition/iceland/iceland-t
 import janaHoderova from '../../assets/images/team/jana-hoderova.jpg';
 import pavelMikulacek from '../../assets/images/team/pavel-mikulacek.jpg';
 import pavelStarha from '../../assets/images/team/pavel-starha.jpg';
+import jindrichNovy from '../../assets/images/team/jindrich-novy.jpg';
 import anetaZatocilova from '../../assets/images/team/aneta-zatocilova.jpg';
 import amalieStarhova from '../../assets/images/team/amalie-starhova.jpg';
 import natalieStarhova from '../../assets/images/team/natalie-starhova.jpg';
@@ -594,14 +595,13 @@ const icelandTeamShots = [
 /* Brno University of Technology (VUT) team in Iceland. Names confirmed by Danilo (1 Dec 2026); sites from Jana Hoderová's diary. */
 /*
   Portraits cropped from the Iceland group photos; faces identified by Danilo (1 Dec 2026).
-  Jindřich Nový: no portrait yet. Danilo first marked face 9 as Jindřich, then said 7, 8 and 9 are
-  Icelandic collaborators, not team — photo held back until he clarifies (crop kept as team/jindrich-novy.jpg).
+  Jindřich Nový: portrait from a selfie Danilo sent (Fotos/Jindrich/4.jpg), not taken in Iceland.
 */
 type IcelandMember = { name: string; site: string; photo?: ImageMetadata };
 const icelandTeam: IcelandMember[] = [
 	{ name: 'Jana Hoderová', site: 'Flateyri', photo: janaHoderova },
 	{ name: 'Pavel Mikuláček', site: 'Flateyri', photo: pavelMikulacek },
-	{ name: 'Jindřich Nový', site: 'Flateyri · mobile site on eclipse day' },
+	{ name: 'Jindřich Nový', site: 'Flateyri · mobile site on eclipse day', photo: jindrichNovy },
 	{ name: 'Pavel Štarha', site: 'Stykkishólmur', photo: pavelStarha },
 	{ name: 'Aneta Zatočilová', site: 'Stykkishólmur', photo: anetaZatocilova },
 	{ name: 'Amálie Štarhová', site: 'Stykkishólmur', photo: amalieStarhova },
