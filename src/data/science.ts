@@ -10,8 +10,14 @@
  * 2. Why eclipses = Moon vs coronagraph inner-corona gap; forbidden lines; complements
  *    other observatories. Enriched from IFA Observations page (2026-10).
  * 3. Instruments = white-light / Fe XI–Fe XIV filters / expedition spectrometers.
- *    In-house builds (Matěj, Adalbert) still pending.
- * 4. Pipeline / who does what — wait for Shadia.
+ *    Builders confirmed by Shadia (2026-12): imagers first designed by Judd Johnson, refined by
+ *    Pavel Štarha then Matěj Štarha (the "guillotine"); spectrometer designed by Prof. Adalbert Ding.
+ *    OPEN: Shadia gives Fe X 637.4 nm / Fe XI 789.2 nm / Fe XIV 530.3 nm as 1.0 / 1.6 / 1.8 MK.
+ *    The page elsewhere says Fe XI ≈ 1 MK and Fe XIV ≈ 2 MK (from Habbal 2011). Ask Shadia which
+ *    per-line values to publish; the filter text avoids per-line temperatures until then.
+ * 4. Pipeline / who does what — Shadia (2026-12): goals → measurements → instrument design and
+ *    construction → data acquisition → data analysis; academics vs engineers. She did not follow
+ *    the "real example" question; the Boe et al. 2018 example stays until she confirms it.
  * 5. Featured papers: Habbal et al. 2026, Druckmüller et al. 2014, Boe et al. 2018.
  *    Further papers (Habbal 2010, 2011, 2014; Ding & Habbal 2017) from the IFA archive.
  * 6. What comes next / funding ask — still open.
@@ -96,6 +102,11 @@ export const eclipseFrames = [
 	},
 ] as const;
 
+export const instrumentsIntro = [
+	'The expeditions travel with white-light cameras, narrow-band filters tuned to iron emission between about 1 and 2 million degrees, and spectrometers built to be carried in the field. They are set up on site and used together during totality.',
+	'The science goal decides the instruments. The first expedition, in 1995, set out to measure the temperature of the corona’s electrons as close to the Sun as possible, and the narrow-band imagers were built for that. A digital camera for one of those imagers cost about $15,000 then; today a lighter, more compact one costs about $1,500. The filters are still expensive, at $7,000 to $12,000 each.',
+] as const;
+
 export const instruments = [
 	{
 		id: 'white-light',
@@ -118,8 +129,10 @@ export const instruments = [
 		credit: 'Solar Wind Sherpas field campaign',
 		position: '48% 42%',
 		measures:
-			'Two iron emission lines that the eye cannot see: Fe XI at 789.2 nm, which traces plasma near 1 million degrees, and Fe XIV at 530.3 nm, which traces plasma near 2 million degrees. Narrow-band filters isolate each line so those temperatures can be mapped across the corona.',
+			'Emission lines of highly ionized iron that the eye cannot see, such as Fe X at 637.4 nm, Fe XI at 789.2 nm and Fe XIV at 530.3 nm. Each line forms at a different temperature, between about 1 and 2 million degrees, so imaging them maps where plasma at each temperature sits. Each imager is a camera, a lens and a filter that lets through a band only 0.5 to 1 nm wide. Every line needs two identical imagers working at once: one centred on the line, and one about 3 nm away that records only the background sunlight, which is then subtracted. A single tracking mount can carry up to 12 imagers.',
 		question: 'Why the corona is so hot, and where the million-degree and two-million-degree plasma sit relative to the solar wind.',
+		builtBy:
+			'Judd Johnson designed the first imaging systems, including the hardest parts: the filter holder and the alignment that keeps every telescope pointed at the Sun. Pavel Štarha and then Matěj Štarha refined the design with the “guillotine”, a holder with two semicircular cut-outs for the filters that makes alignment much easier.',
 	},
 	{
 		id: 'spectrometers',
@@ -132,17 +145,23 @@ export const instruments = [
 		/** Temporary review note — current photo is not a spectrometer; ask Shadia for a replacement. */
 		replaceLabel: 'Replace by a Spectrometer',
 		measures:
-			'The profiles of those same iron lines, with spectrometers designed to be carried on expeditions. The width of a line reflects thermal and non-thermal motions; a Doppler shift measures bulk motion of the plasma, including in eruptions.',
+			'Every emission line present in the corona along a narrow entrance slit, not just one line as an imager does. Pointing the slit at different parts of the corona builds maps of its elemental composition, of the Doppler shifts caused by moving ions, and of the temperature of the ions themselves. The imagers, by contrast, measure the temperature of the electrons.',
 		question: 'How the corona is heated, and how plasma moves as it expands or erupts.',
+		builtBy:
+			'Designed by Prof. Adalbert Ding as a compact system that fits in carry-on luggage yet still separates the emission from different ions.',
 	},
 ] as const;
 
-export const pipelineIntro =
-	'The images below follow one published example: the total solar eclipse of 20 March 2015, and the analysis in Boe et al. 2018. The field photograph is from the Faroe Islands that year. The corona images are figures from the paper.';
+export const pipelineIntro = [
+	'Each expedition follows the same chain: a science goal, the measurements needed to answer it, the design and construction of instruments to make them, data acquisition during totality, and data analysis afterwards. The goal sets the specification for every instrument.',
+	'Academics set the science goals and analyse the data. Engineers design and build the instruments. Both prepare and operate them in the field. Everyone on the team is there out of passion for the science and the expeditions, and between them there are no gaps in expertise.',
+	'The images below follow one published example: the total solar eclipse of 20 March 2015, and the analysis in Boe et al. 2018. The field photograph is from the Faroe Islands that year. The corona images are figures from the paper.',
+] as const;
 
 export const pipeline = [
 	{
 		id: 'prepare',
+		who: 'Engineers and academics',
 		index: '01',
 		title: 'Preparation and calibration',
 		text: 'The instruments are set up, aligned, and tested before totality. The few minutes of darkness are too short to fix a problem once the Moon’s shadow arrives. The photograph is the field camp, not a calibration frame.',
@@ -153,6 +172,7 @@ export const pipeline = [
 	},
 	{
 		id: 'observe',
+		who: 'Academics and engineers',
 		index: '02',
 		title: 'Observation and data collection',
 		text: 'During totality the cameras record the corona in white light and through the narrow-band filters. A raw frame from this eclipse is not shown here. The image is the processed white-light view published as Figure 1A, made so faint rays can be seen.',
@@ -163,6 +183,7 @@ export const pipeline = [
 	},
 	{
 		id: 'reduce',
+		who: 'Academics',
 		index: '03',
 		title: 'Processing and analysis',
 		text: 'Processing changes the contrast so faint structure can be seen. It does not add features that were not recorded. Emission-line images then separate two iron lines from the white-light view. Fe XI is the line at 789.2 nm, in the near-infrared. Fe XIV is the line at 530.3 nm, in the green. In this composite, Fe XI is given a red display color and Fe XIV a green one, so the two measurements can be compared. The corona does not have those colors in the sky.',
@@ -186,6 +207,7 @@ export const pipeline = [
 	},
 	{
 		id: 'interpret',
+		who: 'Academics',
 		index: '04',
 		title: 'Interpretation and publication',
 		text: 'The measurement is where each emission line is bright. The paper’s interpretation is where two iron ions settle into the charge states they then carry outward with the solar wind, and what that suggests about conditions near the Sun. That conclusion is argued in the paper. It is not written on the picture.',

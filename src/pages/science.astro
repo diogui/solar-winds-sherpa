@@ -8,6 +8,7 @@ import {
 	featuredIds,
 	hero,
 	instruments,
+	instrumentsIntro,
 	nextStep,
 	pipeline,
 	pipelineIntro,
@@ -141,11 +142,7 @@ const featured = featuredIds.map((id) => {
 			<p class="label">In the field</p>
 			<h2 id="instruments-heading">Equipment &amp; instruments</h2>
 			<div class="science-prose">
-				<p>
-					The expeditions travel with white-light cameras, narrow-band filters tuned to iron emission
-					at about 1 and 2 million degrees, and spectrometers built to be carried in the field. They
-					are set up on site and used together during totality.
-				</p>
+				{instrumentsIntro.map((paragraph) => <p>{paragraph}</p>)}
 			</div>
 
 			{
@@ -180,6 +177,12 @@ const featured = featuredIds.map((id) => {
 									<dt>Question</dt>
 									<dd>{instrument.question}</dd>
 								</div>
+								{'builtBy' in instrument && instrument.builtBy && (
+									<div>
+										<dt>Built by</dt>
+										<dd>{instrument.builtBy}</dd>
+									</div>
+								)}
 							</dl>
 						</div>
 					</article>
@@ -191,7 +194,7 @@ const featured = featuredIds.map((id) => {
 			<p class="label">How the work proceeds</p>
 			<h2 id="method-heading">From observations to knowledge</h2>
 			<div class="science-prose">
-				<p>{pipelineIntro}</p>
+				{pipelineIntro.map((paragraph) => <p>{paragraph}</p>)}
 			</div>
 			<ol class="science-steps">
 				{
@@ -199,6 +202,7 @@ const featured = featuredIds.map((id) => {
 						<li class:list={['science-step', !('image' in step) && 'science-step--text']}>
 							<span class="science-step-index">{step.index}</span>
 							<div class="science-step-copy">
+								<p class="science-status">{step.who}</p>
 								<h3>{step.title}</h3>
 								<p>{step.text}</p>
 								{'legend' in step && (

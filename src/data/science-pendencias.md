@@ -48,3 +48,12 @@ Danilo, para preparar la página Science necesito confirmar algunos contenidos. 
 ---
 
 **Estado:** layout Science em desenvolvimento; review com Danilo bloqueada até respostas.
+
+## Actualização 2026-12-09 — respostas da Shadia
+
+- Aplicado: cadeia goals → measurements → design/construction → acquisition → analysis; papéis academics/engineers; história 1995 e custos (câmaras $15,000 → $1,500; filtros $7,000–12,000); pares de imagers (linha + 3 nm para subtrair o contínuo); "guillotine" até 12 imagers; construtores (Judd Johnson; Pavel e Matěj Štarha; Prof. Adalbert Ding).
+- Por confirmar com a Shadia:
+  - Temperaturas por linha: ela indica Fe X 1.0 / Fe XI 1.6 / Fe XIV 1.8 MK; a página dizia Fe XI ≈ 1 MK e Fe XIV ≈ 2 MK (Habbal 2011).
+  - "Real example": ela não percebeu a pergunta. A página usa o eclipse de 2015 + Boe et al. 2018. Confirmar se serve.
+  - Foto de um espectrómetro real (a actual tem a etiqueta "Replace by a Spectrometer").
+- Ainda em aberto: What Comes Next (próxima etapa e apoios necessários).
