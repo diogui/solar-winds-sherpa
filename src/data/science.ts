@@ -410,7 +410,7 @@ export const nextStep = {
 	text: 'Some images from the 2026 eclipse are already processed. The rest of the analysis will take months, and in some cases years. The next totality is 2 August 2027.',
 	expeditionHref: latestExpeditionHref,
 	expeditionLabel: 'Explore our latest expedition',
-	supportHref: '#support',
+	supportHref: '#take-action',
 	supportLabel: 'Support our research',
 	imageAlt:
 		'Tripods and instruments silhouetted against a low sun over the valley at Pico Trigaza, Burgos',
