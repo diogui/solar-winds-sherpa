@@ -27,6 +27,8 @@ import camerasTotality from '../assets/images/expedition/burgos/burgos-instrumen
 import filterRig from '../assets/images/about/story/people-instruments.jpg';
 import fieldStation from '../assets/images/expedition/field/field-observe.jpg';
 import faroeCamp from '../assets/images/about/story/group-field-2015.jpg';
+import svalbard2015 from '../assets/images/about/story/svalbard-2015.jpg';
+import feXiArchive from '../assets/images/papers/card-archive.jpg';
 import boeFig1 from '../assets/images/papers/boe-2018-fig1.png';
 import boeFig1a from '../assets/images/papers/boe-2018-fig1a.jpg';
 import boeFig1c from '../assets/images/papers/boe-2018-fig1c.jpg';
@@ -46,6 +48,8 @@ const photos: Record<ScienceImage, ImageMetadata> = {
 	'filter-rig': filterRig,
 	'field-station': fieldStation,
 	'faroe-camp': faroeCamp,
+	'svalbard-2015': svalbard2015,
+	'fe-xi-archive': feXiArchive,
 	'boe-fig1': boeFig1,
 	'boe-2018-fig1a': boeFig1a,
 	'boe-2018-fig1c': boeFig1c,
@@ -72,8 +76,9 @@ const featured = featuredIds.map((id) => {
 					<p class="label page-kicker">Science</p>
 					<h1 id="questions-heading">The questions we explore</h1>
 					<p class="lead">
-						A total solar eclipse gives a few minutes when the Sun’s outer atmosphere can be
-						studied from the ground. These are the questions that work is built around.
+						A total solar eclipse provides a few minutes when the Sun’s outer atmosphere, the solar
+						corona, can be studied from the ground. These are the questions that our work is built
+						around.
 					</p>
 				</header>
 
@@ -109,7 +114,7 @@ const featured = featuredIds.map((id) => {
 
 		<section class="science-section" id="eclipses" aria-labelledby="eclipses-heading">
 			<p class="label">Why eclipses</p>
-			<h2 id="eclipses-heading">Why total eclipses matter</h2>
+			<h2 id="eclipses-heading">Why do total solar eclipses matter?</h2>
 			<div class="science-prose">
 				{whyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
 			</div>

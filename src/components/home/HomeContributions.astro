@@ -2,22 +2,9 @@
 import { Image } from 'astro:assets';
 import habbal from '../../assets/images/papers/card-habbal.jpg';
 import structures from '../../assets/images/papers/card-structures.jpg';
-import freezeIn from '../../assets/images/papers/card-freeze.jpg';
+import feXi from '../../assets/images/papers/card-archive.jpg';
 
 const papers = [
-	{
-		kicker: 'Habbal et al. · 2026 · ApJ',
-		title: 'Tracking plasma instabilities into space',
-		text: 'Eclipse images first showed vortex-ring structures near the Sun. Combined with Parker Solar Probe white-light data, this work follows those structures outward and finds speeds that match the slow solar wind — evidence that they survive as they expand away from the Sun.',
-		original:
-			'Tracking the Evolution of Plasma Instabilities from the Prominence–Corona Transition Region into Interplanetary Space with Total Solar Eclipse and PSP/WISPR White Light Images',
-		cta: 'View publication',
-		href: 'https://doi.org/10.3847/1538-4357/ae2ec7',
-		external: true,
-		image: habbal,
-		alt: 'Processed white-light image of the solar corona during the 2026 eclipse, showing fine streamers around the Moon',
-		variant: 'habbal',
-	},
 	{
 		kicker: 'Druckmüller et al. · 2014 · ApJ',
 		title: 'Revealing fine structures in the corona',
@@ -31,17 +18,30 @@ const papers = [
 		variant: 'structures',
 	},
 	{
-		kicker: 'Boe et al. · 2018 · ApJ',
-		title: 'Tracing the solar wind’s origins',
-		text: 'Observations from the 2015 eclipse helped identify where two types of iron ions settle into the charge states they carry outward with the solar wind, offering clues to conditions near the Sun.',
+		kicker: 'Habbal et al. · 2021 · ApJL',
+		title: 'Where the steady solar wind comes from',
+		text: 'Eclipse observations from 2006 to 2020, compared with spacecraft measurements of the solar wind, show that its steady streams come from open coronal structures at the same temperature, the one traced by Fe XI emission, throughout a full solar cycle.',
 		original:
-			'The First Empirical Determination of the Fe¹⁰⁺ and Fe¹³⁺ Freeze-in Distances in the Solar Corona',
+			'Identifying the Coronal Source Regions of Solar Wind Streams from Total Solar Eclipse Observations and in situ Measurements Extending over a Solar Cycle',
 		cta: 'View publication',
-		href: 'https://doi.org/10.3847/1538-4357/aabfb7',
+		href: 'https://doi.org/10.3847/2041-8213/abe775',
 		external: true,
-		image: freezeIn,
-		alt: 'Composite eclipse image of the solar corona, with Fe XI emission in red and Fe XIV in green',
-		variant: 'freeze',
+		image: feXi,
+		alt: 'Eclipse image of the solar corona in Fe XI emission, shown in red, around the dark disk of the Moon',
+		variant: 'archive',
+	},
+	{
+		kicker: 'Habbal et al. · 2026 · ApJ',
+		title: 'Tracking plasma instabilities into space',
+		text: 'Eclipse images first showed vortex-ring structures near the Sun. Combined with Parker Solar Probe white-light data, this work follows those structures outward and finds speeds that match the slow solar wind — evidence that they survive as they expand away from the Sun.',
+		original:
+			'Tracking the Evolution of Plasma Instabilities from the Prominence–Corona Transition Region into Interplanetary Space with Total Solar Eclipse and PSP/WISPR White Light Images',
+		cta: 'View publication',
+		href: 'https://doi.org/10.3847/1538-4357/ae2ec7',
+		external: true,
+		image: habbal,
+		alt: 'Processed white-light image of the solar corona during the 2026 eclipse, showing fine streamers around the Moon',
+		variant: 'habbal',
 	},
 ] as const;
 ---
