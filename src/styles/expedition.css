@@ -700,6 +700,9 @@ html.is-exp-immersive .site-header .brand-lockup {
 }
 
 .exp-podcast-listen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
 	margin: 0.15rem 0 0;
 }
 

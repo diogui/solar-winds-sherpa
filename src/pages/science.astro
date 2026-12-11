@@ -69,36 +69,34 @@ const featured = featuredIds.map((id) => {
 	title="Science"
 	description="What Solar Wind Sherpas investigates in the solar corona, how totality is used to record it, and the papers that follow from those observations."
 >
-	<article class="page science">
-		<section class="science-opening" id="questions" aria-labelledby="questions-heading">
-			<div class="science-head">
-				<header class="science-intro">
-					<p class="label page-kicker">Science</p>
-					<h1 id="questions-heading">The questions we explore</h1>
-					<p class="lead">
-						A total solar eclipse provides a few minutes when the Sun’s outer atmosphere, the solar
-						corona, can be studied from the ground. These are the questions that our work is built
-						around.
-					</p>
-				</header>
-
-				<figure class="science-figure science-figure--corner">
-					<div class="science-figure-frame">
-						<Image
-							src={photos[hero.image]}
-							alt={hero.alt}
-							widths={[480, 720, 960]}
-							sizes="(max-width: 900px) min(22rem, 92vw), 34rem"
-							loading="eager"
-						/>
-					</div>
-					<figcaption class="science-caption">
-						<span class="visually-hidden">{hero.caption}</span>
-						<span class="science-credit">{hero.credit}</span>
-					</figcaption>
-				</figure>
+	<article class="page science science--screen">
+		<section class="science-screen" aria-labelledby="questions-heading" data-header-hero>
+			<div class="science-screen-media">
+				<Image
+					src={photos[hero.image]}
+					alt={hero.alt}
+					widths={[960, 1520]}
+					sizes="100vw"
+					loading="eager"
+					class="science-screen-photo"
+				/>
+				<div class="science-screen-shade" aria-hidden="true"></div>
 			</div>
+			<header class="science-screen-copy">
+				<p class="label page-kicker">Science</p>
+				<h1 id="questions-heading">The questions we explore</h1>
+				<p class="lead">
+					A total solar eclipse provides a few minutes when the Sun’s outer atmosphere, the solar
+					corona, can be studied from the ground. These are the questions that our work is built
+					around.
+				</p>
+			</header>
+			<p class="science-screen-credit">
+				<span class="visually-hidden">{hero.caption} </span>{hero.credit}
+			</p>
+		</section>
 
+		<section class="science-opening" id="questions" aria-label="The questions we explore">
 			<ol class="science-questions" aria-labelledby="questions-heading">
 				{
 					questions.map((question) => (

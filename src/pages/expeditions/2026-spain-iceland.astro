@@ -682,16 +682,17 @@ const processedImages = [
   (berlin, astelco, electricon). Local supporters in Valmala will be added when named.
   Re-check the include list with Danilo before publish.
 */
-const burgosPartnerIds = ['hawaii', 'wentworth', 'nsf', 'msmt', 'brno'] as const;
+const burgosPartnerIds = ['hawaii', 'wentworth', 'nsf', 'msmt', 'brno', 'berlin', 'astelco'] as const;
 
 const podcast = {
-	title: 'Ver el Sol de noche',
+	title: 'Seeing the Sun at night',
 	author: 'Ignacio Amigo',
 	authorUrl: 'https://ignacioamigo.com',
 	durationLabel: '33 min',
 	episodeId: '6FFCUHYMIPFiaXAznGvHqa',
 	spotifyUrl: 'https://open.spotify.com/episode/6FFCUHYMIPFiaXAznGvHqa',
-	iframeTitle: 'Spotify: Ver el Sol de noche (English)',
+	iframeTitle: 'Spotify: Seeing the Sun at night',
+	youtubeUrl: 'https://www.youtube.com/watch?v=gtmwqqWzcio',
 } as const;
 ---
 
@@ -1319,6 +1320,9 @@ const podcast = {
 						<p class="exp-podcast-listen">
 							<a href={podcast.spotifyUrl} rel="noopener noreferrer" target="_blank">
 								Listen on Spotify <span class="cta-arrow" aria-hidden="true">→</span>
+							</a>
+							<a href={podcast.youtubeUrl} rel="noopener noreferrer" target="_blank">
+								Watch on YouTube <span class="cta-arrow" aria-hidden="true">→</span>
 							</a>
 						</p>
 					</div>

@@ -1299,7 +1299,9 @@ article.page.about.about--chat h1 {
 .about-voices-more .cta {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.35rem;
+	gap: 0.55rem;
+	font-size: 0.92rem;
+	letter-spacing: 0.18em;
 }
 
 .about-montage--trio {
