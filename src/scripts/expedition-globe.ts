@@ -1,10 +1,6 @@
 import type { GlobeInstance } from 'globe.gl';
 import { defaultExpeditionId, expeditionSites, type ExpeditionSite } from '../data/expeditions-map';
 
-function isSite(value: object): value is ExpeditionSite {
-	return 'id' in value && 'place' in value;
-}
-
 function kickerFor(site: ExpeditionSite) {
 	return site.status === 'upcoming'
 		? `Upcoming · ${site.date}`
@@ -201,10 +197,13 @@ export function initExpeditionGlobe() {
 		tourIndex = expeditionSites.findIndex((item) => item.id === site.id);
 		setLabel(section, site);
 		paint();
-		globe.pointOfView(
-			{ lat: site.lat, lng: site.lng, altitude: viewAltitude() },
-			animate && !reduced ? 1100 : 0,
-		);
+		const duration = animate && !reduced ? 1100 : 0;
+		if (duration) {
+			/* globe.gl ends a running flight by jumping to its destination, and that frame renders
+			   before the new tween starts (one-frame flash). Pin the camera where it is first. */
+			globe.pointOfView(globe.pointOfView(), 0);
+		}
+		globe.pointOfView({ lat: site.lat, lng: site.lng, altitude: viewAltitude() }, duration);
 	};
 
 	const stopTour = () => {
@@ -214,6 +213,8 @@ export function initExpeditionGlobe() {
 	};
 
 	const select = (site: ExpeditionSite) => {
+		/* Same site again (double click / duplicate event): keep the current flight. */
+		if (userLocked && site.id === selectedId) return;
 		userLocked = true;
 		section.classList.add('is-locked');
 		stopTour();
@@ -293,9 +294,6 @@ export function initExpeditionGlobe() {
 					const site = d as ExpeditionSite;
 					if (site.id === selectedId) return '';
 					return `<span class="globe-tip">${site.place}<br>${site.totality}</span>`;
-				})
-				.onPointClick((point) => {
-					if (isSite(point)) select(point);
 				})
 				.onPointHover((point) => onMarkerHover(Boolean(point)))
 				.ringsData([])
