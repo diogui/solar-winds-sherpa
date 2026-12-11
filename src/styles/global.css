@@ -1657,3 +1657,27 @@ body:has([data-header-hero]) .site-header[data-variant='page']:not(.is-scrolled)
 		transition: opacity 0.6s ease;
 	}
 }
+
+/* Body copy: justified by default (zero specificity, so any explicit alignment wins).
+   Centered blocks, hero copy and short meta lines keep their own alignment. */
+:where(main) :where(p) {
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+}
+
+:where(
+		.home-hero-copy,
+		.home-hero-annotation,
+		.hero-copy,
+		.home-vision-inner,
+		.partners--strip,
+		.exp-invite-inner,
+		.not-found
+	)
+	:where(p),
+:where(main) :where(p.label, [class*='kicker'], [class*='credit'], [class*='meta'], [class*='caption'], .home-papers-original, .take-action-areas, .exp-facts, .science-pub-links) {
+	text-align: inherit;
+	-webkit-hyphens: manual;
+	hyphens: manual;
+}
