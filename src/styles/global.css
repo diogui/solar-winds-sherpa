@@ -256,7 +256,22 @@ p {
 }
 
 .nav-link--support {
+	padding: 0.55rem 1rem;
+	border: 1px solid var(--accent);
 	color: var(--text);
+	transition:
+		color 0.35s var(--ease),
+		background-color 0.35s var(--ease);
+}
+
+.nav-link--support::after {
+	display: none;
+}
+
+.nav-link--support:hover,
+.nav-link--support:focus-visible {
+	background: var(--accent);
+	color: var(--bg);
 }
 
 .nav-link[aria-disabled='true'] {
@@ -1540,6 +1555,10 @@ body:has([data-header-hero]) .site-header[data-variant='page']:not(.is-scrolled)
 	}
 
 	.mobile-nav a.is-support {
+		display: inline-block;
+		align-self: flex-start;
+		padding: 0.55rem 1rem;
+		border: 1px solid var(--accent);
 		color: var(--text);
 	}
 

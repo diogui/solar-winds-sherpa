@@ -36,7 +36,7 @@ export const navLeft = [
 ];
 
 export const navRight = [
-	{ href: '#take-action', label: 'Contact/Support', live: true, featured: true },
+	{ href: '#take-action', label: 'Take Action', live: true, featured: true },
 ];
 
 export const footerLinks = [
