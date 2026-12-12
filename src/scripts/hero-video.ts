@@ -1,4 +1,5 @@
 import { mountHeroAnnotation } from './hero-annotation';
+import { mountHeroSound } from './hero-sound';
 
 // Selection happens before any video is requested. This is not HLS/streaming ABR.
 
@@ -351,6 +352,7 @@ export function mountHero(root: HTMLElement, base = '/media/hero/') {
 	if (motion.matches) setHeroCompact(true);
 	else setHeroCompact(false);
 	mountHeroAnnotation(root, video);
+	mountHeroSound(root, video, HERO_START_AT, Boolean(selection.file));
 	new IntersectionObserver(
 		([entry]) => {
 			if (!entry) return;
