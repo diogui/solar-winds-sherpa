@@ -34,7 +34,7 @@
 	--bg-3: #1e2430;
 	--text: #f5f5f3;
 	--text-dim: rgba(245, 245, 243, 0.7);
-	--text-mute: rgba(245, 245, 243, 0.42);
+	--text-mute: rgba(245, 245, 243, 0.55); /* ≥ 4.5:1 on --bg (WCAG AA) */
 	/* Magenta kept for rollback: set --accent and --accent-rgb to the magenta tokens. */
 	--accent-magenta: #e87991;
 	--accent-magenta-rgb: 232 121 145;

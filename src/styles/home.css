@@ -627,11 +627,11 @@
 }
 
 .home-why-step.is-past {
-	opacity: 0.42;
+	opacity: 0.72;
 }
 
 .home-why-step.is-locked {
-	opacity: 0.28;
+	/* No extra dimming: the muted grey text already reads as "not yet" and keeps ≥ 4.5:1 (WCAG AA). */
 	cursor: default;
 }
 
@@ -1886,7 +1886,7 @@
 	}
 
 	.home-why-step.is-locked {
-		opacity: 0.55;
+		opacity: 1;
 	}
 
 	.home-why-step-body,
