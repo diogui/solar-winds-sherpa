@@ -13,7 +13,8 @@ function initMobileNav() {
 		toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 		panel.classList.toggle('is-open', open);
 		panel.setAttribute('aria-hidden', String(!open));
-		document.documentElement.classList.toggle('has-eclipse-lock', open);
+		/* No html overflow lock here: on iOS Safari toggling it repaints the page (a visible flash).
+		   The panel is full-screen and opaque, and contains its own overscroll. */
 	};
 
 	toggle.addEventListener('click', () => {

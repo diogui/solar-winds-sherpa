@@ -1524,10 +1524,14 @@ body:has([data-header-hero]) .site-header[data-variant='page']:not(.is-scrolled)
 		inset: 0;
 		z-index: 90;
 		padding: calc(var(--header-h) + 3rem) 2rem 2rem;
-		background: rgb(8 13 20 / 0.96);
+		background: rgb(8 13 20 / 0.98);
 		transform: translateY(-8px);
 		opacity: 0;
 		pointer-events: none;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		/* Keep the panel on its own layer so Safari doesn't repaint the page when it opens. */
+		will-change: opacity, transform;
 		transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
 	}
 
