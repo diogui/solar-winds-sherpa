@@ -1700,3 +1700,30 @@ body:has([data-header-hero]) .site-header[data-variant='page']:not(.is-scrolled)
 	-webkit-hyphens: manual;
 	hyphens: manual;
 }
+
+/* Soft cross-fade between pages (cross-document view transitions).
+   Chrome/Edge 126+, Safari 18.2+; other browsers simply navigate as before. */
+@view-transition {
+	navigation: auto;
+}
+
+/* The menu stays put while the page content fades underneath it. */
+.site-header {
+	view-transition-name: site-header;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.35s;
+	animation-timing-function: ease;
+}
+
+::view-transition-group(site-header) {
+	animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+}

@@ -62,8 +62,8 @@ function currentChoice(connection: ConnectionLike | null, reducedMotion: boolean
 const HERO_GHOST_SKIP = { from: 38.72, to: 39.55 } as const;
 /** Skip the weak opening; start just before the eclipse callout so motion leads. */
 const HERO_START_AT = 2;
-/** Brief beat on the large title before compact + video start together. */
-const HERO_BRAND_HOLD_MS = 700;
+/** No brand hold: the title is already compact, so the video starts right away. */
+const HERO_BRAND_HOLD_MS = 0;
 /** Pause when less than half the hero remains visible, or as soon as it scrolls up. */
 const HERO_PLAY_MIN_RATIO = 0.5;
 
@@ -99,9 +99,9 @@ export function mountHero(root: HTMLElement, base = '/media/hero/') {
 	let ended = false;
 	let skippingGhost = false;
 
-	const setHeroCompact = (compact: boolean) => {
-		if (compact) root.dataset.heroCompact = 'true';
-		else delete root.dataset.heroCompact;
+	/* The title now sits in its final (compact) place from the first paint; no tuck animation. */
+	const setHeroCompact = (_compact: boolean) => {
+		root.dataset.heroCompact = 'true';
 	};
 
 	const clearStartDelay = () => {
