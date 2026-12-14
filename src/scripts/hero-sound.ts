@@ -3,7 +3,7 @@
  * Browsers block autoplay with sound, so music stays off until the visitor presses the Sound button.
  * The track is a separate file kept in step with the (muted) video's clock.
  */
-const MUSIC_SRC = '/media/hero/hero-music.mp3?v=2';
+const MUSIC_SRC = '/media/hero/hero-music.mp3?v=3';
 /** Allowed drift before re-seeking; larger than the 0.83 s ghost-frame skip so that skip doesn't jump the music. */
 const MAX_DRIFT = 1;
 
