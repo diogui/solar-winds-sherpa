@@ -1189,7 +1189,8 @@
 	position: relative;
 	z-index: 3;
 	pointer-events: auto;
-	max-width: 36rem;
+	/* Keep the copy clear of the globe, which sits right of centre on desktop. */
+	max-width: min(30rem, 33vw);
 }
 
 .home-expeditions-head {
