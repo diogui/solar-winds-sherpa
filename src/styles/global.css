@@ -222,9 +222,9 @@ p {
 	display: inline-block;
 	padding: 0.35rem 0;
 	font-family: var(--font-display);
-	font-size: 0.68rem;
+	font-size: 0.8rem;
 	font-weight: 500;
-	letter-spacing: 0.24em;
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
 	color: var(--text-dim);
 	transition: color 0.35s var(--ease);
@@ -425,7 +425,7 @@ body:has([data-header-hero]) .site-header[data-variant='page']:not(.is-scrolled)
 
 .nav-cluster--left {
 	justify-content: flex-start;
-	gap: 1rem;
+	gap: 1.35rem;
 }
 
 .nav-cluster--left .nav-link {
