@@ -23,15 +23,15 @@ export const homeOnlyPreview = true;
  * Permanent URL for the current campaign story page.
  * When the next expedition ships, point this at the new slug; `/latest-expedition` redirects here.
  */
-export const currentExpeditionPath = '/expeditions/2026-spain-iceland';
+export const currentExpeditionPath = '/expeditions/2026-spain-iceland/';
 
 /** Nav and CTAs point at the current campaign (alias `/latest-expedition` still redirects here). */
 export const latestExpeditionHref = currentExpeditionPath;
 
 export const navLeft = [
 	{ href: '/', label: 'Home', live: true },
-	{ href: '/about', label: 'About', live: true },
-	{ href: '/science', label: 'Science', live: true },
+	{ href: '/about/', label: 'About', live: true },
+	{ href: '/science/', label: 'Science', live: true },
 	{ href: latestExpeditionHref, label: 'Latest Expedition', live: true },
 ];
 

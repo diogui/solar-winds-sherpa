@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { variant = 'page' } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = (Astro.originPathname ?? Astro.url.pathname).replace(/\/$/, '') || '/';
 
 function isCurrent(href: string) {
 	if (href.includes('#')) return false;
