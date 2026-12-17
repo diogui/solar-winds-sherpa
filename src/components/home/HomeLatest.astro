@@ -42,10 +42,10 @@ const posterSrc = '/media/latest/burgos-poster.jpg';
 					type="button"
 					class="home-latest-play"
 					data-latest-play
-					aria-label="Pause video"
-					aria-pressed="false"
+					aria-label="Play video"
+					aria-pressed="true"
 				>
-					<span data-latest-play-label>Pause</span>
+					<span data-latest-play-label>Play</span>
 				</button>
 				<button
 					type="button"
@@ -75,13 +75,27 @@ const posterSrc = '/media/latest/burgos-poster.jpg';
 						</svg>
 					</span>
 				</button>
+				<button
+					type="button"
+					class="home-latest-mute home-latest-fs"
+					data-latest-fullscreen
+					aria-label="Fullscreen"
+					aria-pressed="false"
+				>
+					<svg class="home-latest-fs-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+						<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+					<svg class="home-latest-fs-exit" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+						<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+				</button>
 			</div>
 		</figure>
 
 		<div class="home-latest-copy reveal">
 			<div class="home-latest-intro">
 				<p class="label">Latest expedition · 2026</p>
-				<h2 id="latest-heading">Spain &amp; Iceland</h2>
+				<h2 id="latest-heading">Spain</h2>
 			</div>
 			<div class="home-latest-body">
 				<p>

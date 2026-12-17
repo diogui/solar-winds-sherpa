@@ -1947,3 +1947,34 @@
 		bottom: max(1.1rem, calc(env(safe-area-inset-bottom, 0px) + 0.85rem));
 	}
 }
+
+/* Latest expedition film: no autoplay — Play is visible until the visitor starts it. */
+.home-latest[data-latest-mode='film']:not([data-latest-ready]) .home-latest-transport {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	background: transparent;
+}
+
+.home-latest[data-latest-mode='film']:not([data-latest-ready]) .home-latest-mute {
+	display: none;
+}
+
+.home-latest-fs-exit,
+.home-latest-fs[aria-pressed='true'] .home-latest-fs-enter {
+	display: none;
+}
+
+.home-latest-fs[aria-pressed='true'] .home-latest-fs-exit {
+	display: block;
+}
+
+.home-latest.is-fullscreen .home-latest-shot {
+	aspect-ratio: auto;
+	background: #000;
+}
+
+.home-latest.is-fullscreen .home-latest-video {
+	object-fit: contain;
+	object-position: center;
+}

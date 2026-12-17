@@ -27,18 +27,44 @@ function chooseSrc(root: HTMLElement, force = false): string | null {
 	return slow || window.innerWidth < 768 ? light : full;
 }
 
+type FsElement = HTMLElement & { webkitRequestFullscreen?: () => void };
+type FsDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
+type FsVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
+function fullscreenElement() {
+	return document.fullscreenElement ?? (document as FsDocument).webkitFullscreenElement ?? null;
+}
+
+/** Fullscreen for the frame (keeps our controls); iPhone falls back to the native video player. */
+async function toggleFullscreen(el: HTMLElement, video: HTMLVideoElement) {
+	const doc = document as FsDocument;
+	try {
+		if (fullscreenElement() === el) {
+			if (document.exitFullscreen) await document.exitFullscreen();
+			else doc.webkitExitFullscreen?.();
+			return;
+		}
+		const target = el as FsElement;
+		if (target.requestFullscreen) await target.requestFullscreen();
+		else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+		else (video as FsVideo).webkitEnterFullscreen?.();
+	} catch {
+		(video as FsVideo).webkitEnterFullscreen?.();
+	}
+}
+
 export function mountLatestFilm(root: HTMLElement) {
 	const video = root.querySelector<HTMLVideoElement>('[data-latest-video]');
 	const playBtn = root.querySelector<HTMLButtonElement>('[data-latest-play]');
 	const playLabel = root.querySelector<HTMLElement>('[data-latest-play-label]');
 	const muteBtn = root.querySelector<HTMLButtonElement>('[data-latest-mute]');
+	const fsBtn = root.querySelector<HTMLButtonElement>('[data-latest-fullscreen]');
+	const shot = root.querySelector<HTMLElement>('.home-latest-shot');
 	if (!video) return;
 
-	const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	let inView = false;
 	let warmed = false;
-	/** Visitor paused while the section is still on screen — do not auto-resume until they leave and return. */
-	let userPaused = false;
+	/** No autoplay: the film only plays after the visitor presses Play. */
+	let userPaused = true;
 
 	const setReady = (ready: boolean) => {
 		if (ready) root.dataset.latestReady = 'true';
@@ -94,7 +120,7 @@ export function mountLatestFilm(root: HTMLElement) {
 	};
 
 	const play = async () => {
-		if (motion.matches || userPaused) {
+		if (userPaused) {
 			syncTransport();
 			return;
 		}
@@ -125,7 +151,7 @@ export function mountLatestFilm(root: HTMLElement) {
 	video.loop = false;
 	video.playsInline = true;
 
-	if (motion.matches || !chooseSrc(root)) {
+	if (!chooseSrc(root, true)) {
 		root.dataset.latestMode = 'photos';
 		setReady(false);
 	}
@@ -134,7 +160,7 @@ export function mountLatestFilm(root: HTMLElement) {
 	syncTransport();
 
 	video.addEventListener('loadedmetadata', () => {
-		if (inView && !motion.matches) seekToFadeIn();
+		if (!userPaused) seekToFadeIn();
 	});
 	video.addEventListener('seeked', () => {
 		if (atFadeIn()) setReady(true);
@@ -150,26 +176,22 @@ export function mountLatestFilm(root: HTMLElement) {
 	});
 	video.addEventListener('pause', syncTransport);
 	video.addEventListener('timeupdate', () => {
-		if (video.paused || motion.matches) return;
+		if (video.paused) return;
 		if (video.currentTime < FILM_START_AT - 0.05) {
 			seekToFadeIn();
 			return;
 		}
 		if (video.currentTime >= loopEnd() - 0.05) {
+			// End of the film (before the black lead-out): stop and rewind, no loop.
+			userPaused = true;
+			pause();
 			video.currentTime = FILM_START_AT;
 		}
 	});
 	video.addEventListener('ended', () => {
-		if (inView && !motion.matches && !userPaused) {
-			seekToFadeIn();
-			void play();
-			return;
-		}
+		userPaused = true;
 		if (atFadeIn()) setReady(true);
 		syncTransport();
-	});
-	video.addEventListener('canplay', () => {
-		if (inView && !motion.matches && !userPaused) void play();
 	});
 
 	new IntersectionObserver(
@@ -179,23 +201,25 @@ export function mountLatestFilm(root: HTMLElement) {
 		{ rootMargin: '900px 0px', threshold: 0 },
 	).observe(root);
 
+	// Leaving the section (or the tab) pauses; coming back never restarts it on its own.
 	new IntersectionObserver(
 		(entries) => {
 			for (const entry of entries) {
-				inView = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-				if (inView) {
-					userPaused = false;
-					warm();
-					void play();
-				} else if (!video.paused) {
+				const inView = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+				if (!inView && !video.paused && !fullscreenElement()) {
+					userPaused = true;
 					pause();
-				} else {
-					syncTransport();
 				}
 			}
 		},
 		{ threshold: [0, 0.2, 0.6] },
 	).observe(root);
+	document.addEventListener('visibilitychange', () => {
+		if (document.hidden && !video.paused) {
+			userPaused = true;
+			pause();
+		}
+	});
 
 	playBtn?.addEventListener('click', (event) => {
 		event.stopPropagation();
@@ -207,6 +231,20 @@ export function mountLatestFilm(root: HTMLElement) {
 			pause();
 		}
 		playBtn.blur();
+	});
+
+	const syncFs = () => {
+		const on = Boolean(shot) && fullscreenElement() === shot;
+		root.classList.toggle('is-fullscreen', on);
+		fsBtn?.setAttribute('aria-pressed', String(on));
+		fsBtn?.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Fullscreen');
+	};
+	document.addEventListener('fullscreenchange', syncFs);
+	document.addEventListener('webkitfullscreenchange', syncFs);
+	fsBtn?.addEventListener('click', (event) => {
+		event.stopPropagation();
+		if (shot) void toggleFullscreen(shot, video);
+		fsBtn.blur();
 	});
 
 	muteBtn?.addEventListener('click', (event) => {

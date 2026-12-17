@@ -1223,7 +1223,21 @@ const podcast = {
 									</svg>
 								</span>
 							</button>
-							<button type="button" class="exp-hero-close" data-exp-close aria-label="Exit film">
+							<button
+								type="button"
+								class="exp-hero-mute exp-hero-fs"
+								data-exp-fullscreen
+								aria-label="Fullscreen"
+								aria-pressed="false"
+							>
+								<svg class="exp-hero-fs-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+									<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+								<svg class="exp-hero-fs-exit" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+									<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							</button>
+							<button type="button" class="exp-hero-close" data-exp-close aria-label="Stop film">
 								<span aria-hidden="true">×</span>
 							</button>
 						</div>

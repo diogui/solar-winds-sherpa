@@ -138,16 +138,12 @@ function isLandscapeMobile() {
 	return window.innerWidth <= 900 && window.innerWidth > window.innerHeight;
 }
 
-/** Phones / small tablets: keep the film in its page frame (no FLIP expand). */
+/**
+ * The film always plays inside its page frame (desktop too); the visitor can opt into
+ * fullscreen with the fullscreen button. The old immersive FLIP-expand stays as dead path.
+ */
 function shouldPlayFilmInline() {
-	if (window.matchMedia('(max-width: 900px)').matches) return true;
-	if (
-		window.matchMedia('(hover: none) and (pointer: coarse)').matches &&
-		window.innerWidth < 1024
-	) {
-		return true;
-	}
-	return window.innerWidth <= 900;
+	return true;
 }
 
 type NativeFsVideo = HTMLVideoElement & {
@@ -524,15 +520,15 @@ function mountCut(panel: HTMLElement) {
 	});
 	video.addEventListener('canplay', updateLoad);
 	video.addEventListener('canplaythrough', updateLoad);
-	video.addEventListener('webkitendfullscreen', () => {
-		// Leaving the native player — collapse back to the page chrome
-		if (playing) void endPlayback(true);
-	});
+	/** Leaving fullscreen: keep playing in the page frame, or reset the UI if it was paused. */
+	const onFullscreenExit = () => {
+		if (!playing) return;
+		if (video.paused) void endPlayback(true);
+		else setInlinePlaying(panel.closest<HTMLElement>('.exp-open'), true);
+	};
+	video.addEventListener('webkitendfullscreen', onFullscreenExit);
 	document.addEventListener('fullscreenchange', () => {
-		// System UI exited fullscreen for this video
-		if (playing && !document.fullscreenElement && !isNativeFullscreen(video)) {
-			void endPlayback(true);
-		}
+		if (!document.fullscreenElement && !isNativeFullscreen(video)) onFullscreenExit();
 	});
 	playButton.addEventListener('click', (event) => {
 		event.stopPropagation();
@@ -561,13 +557,48 @@ function mountCut(panel: HTMLElement) {
 		setMuted,
 		isMuted: () => video.muted,
 		syncNativeFullscreen,
+		isPlaying: () => playing,
+		video,
 	};
+}
+
+type FsElement = HTMLElement & { webkitRequestFullscreen?: () => void };
+type FsDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
+
+function fullscreenElement() {
+	const doc = document as FsDocument;
+	return document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+}
+
+/** Fullscreen for the whole player (keeps our controls); iPhone falls back to the native video player. */
+async function toggleFilmFullscreen(root: HTMLElement, video: HTMLVideoElement) {
+	const doc = document as FsDocument;
+	try {
+		if (fullscreenElement() === root) {
+			if (document.exitFullscreen) await document.exitFullscreen();
+			else doc.webkitExitFullscreen?.();
+			return;
+		}
+		const el = root as FsElement;
+		if (el.requestFullscreen) {
+			await el.requestFullscreen();
+			return;
+		}
+		if (el.webkitRequestFullscreen) {
+			el.webkitRequestFullscreen();
+			return;
+		}
+		(video as NativeFsVideo).webkitEnterFullscreen?.();
+	} catch {
+		(video as NativeFsVideo).webkitEnterFullscreen?.();
+	}
 }
 
 export function mountExpeditionSites(root: HTMLElement) {
 	const open = root.closest<HTMLElement>('.exp-open');
 	const closeBtn = root.querySelector<HTMLButtonElement>('[data-exp-close]');
 	const muteBtn = root.querySelector<HTMLButtonElement>('[data-exp-mute]');
+	const fsBtn = root.querySelector<HTMLButtonElement>('[data-exp-fullscreen]');
 	const panel = root.querySelector<HTMLElement>('.exp-hero-panel');
 	const player = panel ? mountCut(panel) : null;
 
@@ -596,6 +627,37 @@ export function mountExpeditionSites(root: HTMLElement) {
 
 	player?.attach();
 	syncMuteUi();
+
+	if (player && fsBtn) {
+		const syncFsUi = () => {
+			const on = fullscreenElement() === root;
+			root.classList.toggle('is-fullscreen', on);
+			fsBtn.setAttribute('aria-pressed', String(on));
+			fsBtn.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Fullscreen');
+		};
+		fsBtn.addEventListener('click', (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			void toggleFilmFullscreen(root, player.video);
+		});
+		document.addEventListener('fullscreenchange', syncFsUi);
+		document.addEventListener('webkitfullscreenchange', syncFsUi);
+		syncFsUi();
+	}
+
+	if (player) {
+		// Playing in the page: pause when the film scrolls out of view or the tab is hidden.
+		new IntersectionObserver(
+			([entry]) => {
+				if (!entry || fullscreenElement()) return;
+				if (player.isPlaying() && entry.intersectionRatio < 0.25) void player.pause();
+			},
+			{ threshold: [0, 0.25] },
+		).observe(root);
+		document.addEventListener('visibilitychange', () => {
+			if (document.hidden && player.isPlaying()) void player.pause();
+		});
+	}
 
 	if (open) {
 		let hideTimer = 0;

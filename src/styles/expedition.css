@@ -2106,3 +2106,36 @@ html.has-lightbox-open body {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* Film fullscreen (opt-in button): the whole player goes fullscreen, letterboxed on black. */
+.exp-hero-fs-exit,
+.exp-hero-fs[aria-pressed='true'] .exp-hero-fs-enter {
+	display: none;
+}
+
+.exp-hero-fs[aria-pressed='true'] .exp-hero-fs-exit {
+	display: block;
+}
+
+.exp-hero.is-fullscreen {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	background: #000;
+}
+
+.exp-hero.is-fullscreen .exp-hero-frame {
+	width: min(100vw, calc(100vh * 16 / 9));
+	border-radius: 0;
+}
+
+.exp-hero.is-fullscreen .exp-hero-video {
+	object-fit: contain;
+}
+
+.exp-hero.is-fullscreen .exp-hero-credit,
+.exp-hero.is-fullscreen .exp-rotate-hint {
+	display: none;
+}
