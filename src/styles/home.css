@@ -818,21 +818,6 @@
 		visibility 0.25s var(--ease);
 }
 
-.home-latest[data-latest-mode='film'][data-latest-ready] .home-latest-shot:hover .home-latest-transport,
-.home-latest[data-latest-mode='film'][data-latest-ready] .home-latest-transport:focus-within {
-	opacity: 1;
-	visibility: visible;
-	pointer-events: auto;
-}
-
-@media (hover: none) {
-	.home-latest[data-latest-mode='film'][data-latest-ready] .home-latest-transport {
-		opacity: 1;
-		visibility: visible;
-		pointer-events: auto;
-		background: transparent;
-	}
-}
 
 .home-latest-play,
 .home-latest-mute {
@@ -1948,16 +1933,76 @@
 	}
 }
 
-/* Latest expedition film: no autoplay — Play is visible until the visitor starts it. */
-.home-latest[data-latest-mode='film']:not([data-latest-ready]) .home-latest-transport {
+/* Latest expedition film — same player as the expedition page:
+   "Play film" centred while stopped; sound / fullscreen / stop top-right while playing;
+   clicking the picture pauses. */
+.home-latest[data-latest-mode='film'] .home-latest-transport {
 	opacity: 1;
 	visibility: visible;
-	pointer-events: auto;
+	pointer-events: none;
 	background: transparent;
 }
 
-.home-latest[data-latest-mode='film']:not([data-latest-ready]) .home-latest-mute {
-	display: none;
+.home-latest[data-latest-mode='film'] .home-latest-play {
+	pointer-events: auto;
+}
+
+.home-latest[data-latest-playing] .home-latest-transport {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.home-latest[data-latest-playing] .home-latest-play {
+	pointer-events: none;
+}
+
+.home-latest[data-latest-mode='film'][data-latest-ready] .home-latest-video {
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.home-latest-chrome {
+	position: absolute;
+	top: 0.85rem;
+	right: 0.85rem;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: scale(0.92);
+	transition:
+		opacity 0.35s ease,
+		visibility 0.35s ease,
+		transform 0.35s ease;
+}
+
+.home-latest[data-latest-playing] .home-latest-chrome,
+.home-latest.is-fullscreen .home-latest-chrome {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: none;
+}
+
+.home-latest-chrome .home-latest-mute {
+	border: 0;
+	background: rgb(8 13 20 / 0.55);
+	backdrop-filter: none;
+}
+
+.home-latest-close {
+	font-size: 1.85rem;
+	line-height: 1;
+}
+
+@media (max-width: 767px) {
+	.home-latest-chrome {
+		top: 0.65rem;
+		right: 0.65rem;
+	}
 }
 
 .home-latest-fs-exit,

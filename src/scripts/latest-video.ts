@@ -59,6 +59,7 @@ export function mountLatestFilm(root: HTMLElement) {
 	const playLabel = root.querySelector<HTMLElement>('[data-latest-play-label]');
 	const muteBtn = root.querySelector<HTMLButtonElement>('[data-latest-mute]');
 	const fsBtn = root.querySelector<HTMLButtonElement>('[data-latest-fullscreen]');
+	const closeBtn = root.querySelector<HTMLButtonElement>('[data-latest-close]');
 	const shot = root.querySelector<HTMLElement>('.home-latest-shot');
 	if (!video) return;
 
@@ -77,7 +78,7 @@ export function mountLatestFilm(root: HTMLElement) {
 		else delete root.dataset.latestPlaying;
 
 		if (!playBtn) return;
-		const copy = playing ? 'Pause' : 'Play';
+		const copy = playing ? 'Pause' : 'Play film';
 		if (playLabel) playLabel.textContent = copy;
 		playBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
 		playBtn.setAttribute('aria-pressed', String(!playing));
@@ -127,7 +128,14 @@ export function mountLatestFilm(root: HTMLElement) {
 		warm(true);
 		try {
 			if (video.readyState >= 1) seekToFadeIn();
-			await video.play();
+			try {
+				await video.play();
+			} catch {
+				// Sound blocked: start muted (the mute button shows it) rather than not at all.
+				video.muted = true;
+				syncMute();
+				await video.play();
+			}
 			if (!atFadeIn()) {
 				seekToFadeIn();
 				syncTransport();
@@ -146,8 +154,9 @@ export function mountLatestFilm(root: HTMLElement) {
 		syncTransport();
 	};
 
-	video.muted = true;
-	video.defaultMuted = true;
+	// Same as the expedition page film: plays with sound once the visitor presses Play.
+	video.muted = false;
+	video.defaultMuted = false;
 	video.loop = false;
 	video.playsInline = true;
 
@@ -221,8 +230,7 @@ export function mountLatestFilm(root: HTMLElement) {
 		}
 	});
 
-	playBtn?.addEventListener('click', (event) => {
-		event.stopPropagation();
+	const toggle = () => {
 		if (video.paused) {
 			userPaused = false;
 			void play();
@@ -230,7 +238,20 @@ export function mountLatestFilm(root: HTMLElement) {
 			userPaused = true;
 			pause();
 		}
+	};
+	playBtn?.addEventListener('click', (event) => {
+		event.stopPropagation();
+		toggle();
 		playBtn.blur();
+	});
+	// Like the expedition page: clicking the picture pauses / resumes.
+	video.addEventListener('click', toggle);
+	closeBtn?.addEventListener('click', (event) => {
+		event.stopPropagation();
+		userPaused = true;
+		pause();
+		if (fullscreenElement() === shot) void toggleFullscreen(shot!, video);
+		closeBtn.blur();
 	});
 
 	const syncFs = () => {
