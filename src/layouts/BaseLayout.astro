@@ -25,7 +25,8 @@ const {
 } = Astro.props;
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Total solar eclipse science`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+/* Use the requested path, not the rewrite target (e.g. /about/ is served from about-more). */
+const canonical = new URL(Astro.originPathname ?? Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>

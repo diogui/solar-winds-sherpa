@@ -68,7 +68,18 @@ function markerElement(
 	});
 	hit.addEventListener('pointerenter', () => onHover(true));
 	hit.addEventListener('pointerleave', () => onHover(false));
-	wrap.append(dot, hit);
+
+	/* Hover label lives on the marker itself (shown via CSS on .globe-marker-hit:hover),
+	   so the area that shows it is exactly the area that is clickable. */
+	const tip = document.createElement('span');
+	tip.className = 'globe-marker-tip';
+	tip.setAttribute('aria-hidden', 'true');
+	const tipText = document.createElement('span');
+	tipText.className = 'globe-tip';
+	tipText.append(site.place, document.createElement('br'), site.totality);
+	tip.append(tipText);
+
+	wrap.append(dot, hit, tip);
 	return wrap;
 }
 
@@ -290,12 +301,9 @@ export function initExpeditionGlobe() {
 				.pointLng('lng')
 				.pointAltitude(0.026)
 				.pointResolution(20)
-				.pointLabel((d) => {
-					const site = d as ExpeditionSite;
-					if (site.id === selectedId) return '';
-					return `<span class="globe-tip">${site.place}<br>${site.totality}</span>`;
-				})
-				.onPointHover((point) => onMarkerHover(Boolean(point)))
+				/* Hover and click are handled only by the HTML marker buttons; the WebGL points'
+				   own hit area did not match them (label showed where clicking did nothing). */
+				.enablePointerInteraction(false)
 				.ringsData([])
 				.ringLat('lat')
 				.ringLng('lng')

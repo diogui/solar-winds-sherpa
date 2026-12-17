@@ -608,6 +608,7 @@ const icelandTeam: IcelandMember[] = [
 	{ name: 'Natálie Štarhová', site: 'Stykkishólmur', photo: natalieStarhova },
 ];
 
+/* `date` = publication date of each Czech article (not the date of the events described). */
 const icelandDiary = [
 	{
 		date: '12 August 2026',
@@ -655,7 +656,7 @@ const processedImages = [
 		alt: 'Processed white-light image of the entire solar corona visible from Pico Trigaza during the 2026 eclipse',
 		title: 'Entire corona from Trigaza',
 		note: 'Nikkor Z 800 mm · composition of 298 frames',
-		href: 'http://www.zam.fme.vutbr.cz/~druck/Eclipse/Ecl2026s/Trigaza/TSE_2026_800mm_DHS/0-info.htm',
+		href: 'http://www.zam.fme.vutbr.cz/~druck/Eclipse/Ecl2026s/White-light/Trigaza/TSE_2026_800mm_DHS/0-info.htm',
 		credit: '© 2026 Miloslav Druckmüller, Shadia Habbal, Václav Široký',
 	},
 	{
@@ -663,7 +664,7 @@ const processedImages = [
 		alt: 'Wide-angle processed image of the 2026 total solar eclipse corona low above the horizon at Pico Trigaza',
 		title: 'Wide-angle corona',
 		note: '200 mm + 400 mm · composition of 433 frames',
-		href: 'http://www.zam.fme.vutbr.cz/~druck/Eclipse/Ecl2026s/Trigaza/TSE_2026_200mm_DHS/0-info.htm',
+		href: 'http://www.zam.fme.vutbr.cz/~druck/Eclipse/Ecl2026s/White-light/Trigaza/TSE_2026_200mm_DHS/0-info.htm',
 		credit: '© 2026 Miloslav Druckmüller, Shadia Habbal, Václav Široký',
 	},
 	{
@@ -671,7 +672,7 @@ const processedImages = [
 		alt: 'Wide landscape view of second contact at Pico Trigaza with the eclipsed Sun low over the hills',
 		title: 'Second contact, 14 mm',
 		note: 'Pico Trigaza · landscape context at C2',
-		href: 'http://www.zam.fme.vutbr.cz/~druck/Eclipse/Ecl2026s/Trigaza/TSE2026_Trigaza_14mm_C2.jpg',
+		href: 'http://www.zam.fme.vutbr.cz/~druck/Eclipse/Ecl2026s/White-light/Trigaza/TSE2026_Trigaza_14mm_C2.jpg',
 		credit: '© 2026 Miloslav Druckmüller, Shadia Habbal, Václav Široký',
 	},
 ] as const;
@@ -979,7 +980,7 @@ const podcast = {
 					{
 						icelandDiary.map((entry) => (
 							<li class="exp-iceland-diary-entry">
-								<p class="label">{entry.date}</p>
+								<p class="label">Published {entry.date}</p>
 								<h3>{entry.title}</h3>
 								<p>{entry.summary}</p>
 								<a class="exp-team-link" href={entry.href} rel="noopener noreferrer" target="_blank" hreflang="cs">

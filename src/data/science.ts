@@ -115,8 +115,8 @@ export const instruments = [
 		id: 'white-light',
 		name: 'White-light cameras',
 		image: 'cameras-totality' as ScienceImage,
-		alt: 'Multi-camera white-light array on a tracking mount, with red cooled cameras and cables in the field',
-		caption: 'White-light camera array prepared for totality.',
+		alt: 'Multi-camera narrow-band array on a tracking mount, with red cooled cameras and cables in the field',
+		caption: 'Narrow-band camera array prepared for totality.',
 		credit: 'Padilla de Abajo, Spain, 2026',
 		position: '50% 45%',
 		measures:
@@ -147,8 +147,7 @@ export const instruments = [
 		caption: 'Spectrometer and camera tubes aimed for totality.',
 		credit: 'Padilla de Abajo, Spain, 2026',
 		position: '62% 48%',
-		/** Temporary review note — current photo is not a spectrometer; ask Shadia for a replacement. */
-		replaceLabel: 'Replace by a Spectrometer',
+		/* TODO: current photo is not a spectrometer; a replacement photo is pending. */
 		measures:
 			'Every emission line present in the corona along a narrow entrance slit. It thus complements the imagers, which each produce a picture of the corona in just one line. By pointing the slit at different parts of the corona, one can build maps of its elemental composition, of the Doppler shifts caused by moving ions, and of the temperature of the ions themselves. The imagers, by contrast, measure the temperature of the electrons and produce maps of their distribution.',
 		question:

@@ -1401,6 +1401,28 @@
 	height: 2.55rem;
 }
 
+.globe-marker-tip {
+	position: absolute;
+	left: 1.25rem;
+	top: 0.55rem;
+	width: max-content;
+	max-width: 16rem;
+	padding: 3px 6px;
+	border-radius: 3px;
+	background: rgb(0 0 0 / 0.6);
+	font-size: 0.7rem;
+	line-height: 1.45;
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+}
+
+.globe-marker:not(.is-selected) .globe-marker-hit:hover + .globe-marker-tip,
+.globe-marker:not(.is-selected) .globe-marker-hit:focus-visible + .globe-marker-tip {
+	opacity: 1;
+	visibility: visible;
+}
+
 .globe-tip {
 	font-family: var(--font-display);
 	font-size: 0.7rem;

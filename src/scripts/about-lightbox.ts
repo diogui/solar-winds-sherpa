@@ -1,6 +1,7 @@
 type Slide = {
 	src: string;
 	alt: string;
+	caption: string;
 };
 
 function largestSrc(img: HTMLImageElement): string {
@@ -28,9 +29,15 @@ function slidesFromGallery(gallery: HTMLElement): Slide[] {
 		})
 		.map((trigger) => {
 			const img = trigger.querySelector<HTMLImageElement>('img');
+			const caption = trigger
+				.closest('figure')
+				?.querySelector<HTMLElement>('[data-lightbox-caption-text]')
+				?.textContent?.replace(/\s+/g, ' ')
+				.trim();
 			return {
 				src: img ? largestSrc(img) : '',
 				alt: img?.alt ?? '',
+				caption: caption ?? '',
 			};
 		});
 }
@@ -41,6 +48,7 @@ export function mountAboutLightbox() {
 
 	const image = dialog.querySelector<HTMLImageElement>('[data-lightbox-image]');
 	const counter = dialog.querySelector<HTMLElement>('[data-lightbox-counter]');
+	const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
 	const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
 	const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
 	const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]');
@@ -60,6 +68,10 @@ export function mountAboutLightbox() {
 		if (!slide) return;
 		image.src = slide.src;
 		image.alt = slide.alt;
+		if (caption) {
+			caption.textContent = slide.caption;
+			caption.hidden = !slide.caption;
+		}
 		counter.textContent = `${index + 1} / ${slides.length}`;
 		prevBtn.disabled = slides.length < 2;
 		nextBtn.disabled = slides.length < 2;

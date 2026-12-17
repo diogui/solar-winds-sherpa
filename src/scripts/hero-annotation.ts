@@ -143,15 +143,24 @@ export function mountHeroAnnotation(root: HTMLElement, video: HTMLVideoElement) 
 		layer.classList.remove('is-on');
 	};
 
+	/** Header bottom relative to the hero media as laid out at the top of the page.
+	 *  The header is fixed, so measuring it against the scrolled hero would make it
+	 *  "move down" over the card while scrolling and push the card off the sun. */
+	const headerBottomAtRest = (mediaBox: DOMRect) => {
+		const header = document.querySelector<HTMLElement>('[data-header]');
+		if (!header) return 0;
+		return header.getBoundingClientRect().bottom - (mediaBox.top + window.scrollY);
+	};
+
 	const obstacles = () => {
-		const nodes = [
-			document.querySelector<HTMLElement>('[data-header]'),
+		const mediaBox = media.getBoundingClientRect();
+		const restTop = mediaBox.top + window.scrollY;
+		const header = document.querySelector<HTMLElement>('[data-header]');
+		const boxes = [
 			root.querySelector<HTMLElement>('.home-hero-name'),
 			root.querySelector<HTMLElement>('.home-hero-question'),
 			root.querySelector<HTMLElement>('.home-hero-cta'),
-		];
-		const mediaBox = media.getBoundingClientRect();
-		return nodes
+		]
 			.filter((node): node is HTMLElement => Boolean(node))
 			.map((node) => {
 				const r = node.getBoundingClientRect();
@@ -162,6 +171,16 @@ export function mountHeroAnnotation(root: HTMLElement, video: HTMLVideoElement) 
 					bottom: r.bottom - mediaBox.top,
 				};
 			});
+		if (header) {
+			const r = header.getBoundingClientRect();
+			boxes.unshift({
+				left: r.left - mediaBox.left,
+				top: r.top - restTop,
+				right: r.right - mediaBox.left,
+				bottom: r.bottom - restTop,
+			});
+		}
+		return boxes;
 	};
 
 	const placeCard = (mapped: CoverMap, width: number, height: number, mobile: boolean) => {
@@ -172,11 +191,7 @@ export function mountHeroAnnotation(root: HTMLElement, video: HTMLVideoElement) 
 			card.style.maxWidth = `${maxWidth}px`;
 			const cardH = card.offsetHeight;
 			const cardW = card.offsetWidth || maxWidth;
-			const header = document.querySelector<HTMLElement>('[data-header]');
-			const mediaBox = media.getBoundingClientRect();
-			const menuBottom = header
-				? Math.max(0, header.getBoundingClientRect().bottom - mediaBox.top)
-				: 0;
+			const menuBottom = Math.max(0, headerBottomAtRest(media.getBoundingClientRect()));
 			const minTop = Math.max(side, menuBottom + 16);
 			const left = clamp((width - cardW) / 2, side, Math.max(side, width - cardW - side));
 			const top = Math.max(mapped.cy + mapped.radius + 16, minTop);

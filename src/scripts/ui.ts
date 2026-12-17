@@ -30,6 +30,14 @@ function initMobileNav() {
 	});
 }
 
+/** Header/footer "Get Involved" links point at #take-action; on pages without that
+ *  section (404, join, archive pages…) send them to the home page's section instead. */
+function initSectionLinks() {
+	document.querySelectorAll<HTMLAnchorElement>('a[href="#take-action"]').forEach((link) => {
+		if (!document.getElementById('take-action')) link.setAttribute('href', '/#take-action');
+	});
+}
+
 function initCarousel() {
 	document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
 		const track = root.querySelector<HTMLElement>('[data-carousel-track]');
@@ -334,6 +342,7 @@ function initWhyEclipses() {
 	syncFromScroll();
 }
 
+initSectionLinks();
 initMobileNav();
 initCarousel();
 initReveals();
