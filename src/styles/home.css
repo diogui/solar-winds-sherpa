@@ -1918,7 +1918,7 @@
 	}
 }
 
-/* Hero soundtrack toggle — sits left of the pause button; sound is off until the visitor asks. */
+/* Hero video controls (pause button). */
 .home-hero-controls {
 	position: absolute;
 	right: 1.25rem;
@@ -1934,62 +1934,6 @@
 	inset: auto;
 }
 
-.home-hero-sound {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	padding: 0.4rem 0.7rem;
-	background: rgb(23 29 46 / 0.55);
-	border: 1px solid var(--line-quiet);
-	border-radius: 2px;
-	color: var(--text);
-	font-family: var(--font-display);
-	font-size: 0.62rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	cursor: pointer;
-	transition:
-		border-color 0.3s var(--ease),
-		color 0.3s var(--ease);
-}
-
-.home-hero-sound:hover,
-.home-hero-sound:focus-visible,
-.home-hero-sound[aria-pressed='true'] {
-	border-color: var(--accent);
-}
-
-.home-hero-sound-icon {
-	width: 1rem;
-	height: 1rem;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 1.6;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
-.home-hero-sound-speaker {
-	fill: currentColor;
-	stroke: none;
-}
-
-.home-hero-sound-waves {
-	display: none;
-}
-
-.home-hero-sound[aria-pressed='true'] .home-hero-sound-waves {
-	display: inline;
-	stroke: var(--accent);
-}
-
-.home-hero-sound[aria-pressed='true'] .home-hero-sound-off {
-	display: none;
-}
-
-.home-hero-sound[hidden] {
-	display: none;
-}
 
 @media (max-width: 900px) {
 	.home-hero-controls {
@@ -2001,13 +1945,5 @@
 	.home-hero-controls {
 		right: 0.85rem;
 		bottom: max(1.1rem, calc(env(safe-area-inset-bottom, 0px) + 0.85rem));
-	}
-
-	.home-hero-sound span {
-		display: none;
-	}
-
-	.home-hero[data-ended='true'] .home-hero-sound {
-		display: none;
 	}
 }
